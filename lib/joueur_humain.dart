@@ -6,9 +6,10 @@ import 'plateau.dart';
 class JoueurHumain extends Joueur {
   final Console console;
 
-    JoueurHumain(super.nom, super.symbole, this.console);
+  JoueurHumain(super.nom, super.symbole, this.console);
+
   @override
   int choisirPosition(Plateau plateau) {
-    throw UnimplementedError(); // TODO : demander la position via la console
+    return console.choisirPosition(plateau);
   }
 }
