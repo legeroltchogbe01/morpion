@@ -12,11 +12,11 @@ abstract class Joueur {
   int get score => _score;
 
   void gagnerPoint() {
-    throw UnimplementedError(); // TODO
+    _score++;
   }
 
   void reinitialiserScore() {
-    throw UnimplementedError(); // TODO
+    _score = 0;
   }
 
   /// Méthode abstraite : chaque type de joueur choisit sa case à sa façon.
