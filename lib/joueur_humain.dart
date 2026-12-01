@@ -10,6 +10,6 @@ class JoueurHumain extends Joueur {
 
   @override
   int choisirPosition(Plateau plateau) {
-    return console.choisirPosition(plateau);
+    return console.demanderPosition(this);
   }
 }
