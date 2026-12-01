@@ -6,7 +6,7 @@ class JoueurOrdinateur extends Joueur {
   final String symboleAdversaire;
 
   JoueurOrdinateur(String symbole, this.symboleAdversaire)
-    : super('Ordinateur', symbole);
+      : super('Ordinateur', symbole);
 
   @override
   int choisirPosition(Plateau plateau) {
