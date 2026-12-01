@@ -35,26 +35,25 @@ class Console {
 
   /// Dessine la grille ; les cases vides affichent leur numéro.
   void afficherPlateau(Plateau plateau) {
-    //Pour une case vide (''), on affiche son numéro; sinon O ou X
+    // Pour une case vide (' '), on affiche son numéro ; sinon X ou O
     String c(int position) {
       final symbole = plateau.symboleEn(position);
       return symbole.trim().isEmpty ? '$position' : symbole;
     }
 
-    {
-      print('');
-      print(' ${c(1)} | ${c(2)} | ${c(3)} ');
-      print('---+---+---');
-      print(' ${c(4)} | ${c(5)} | ${c(6)}');
-      print(' ${c(7)} | ${c(8)} | ${c(9)} ');
-      print('');
-    }
+    print('');
+    print(' ${c(1)} | ${c(2)} | ${c(3)} ');
+    print('---+---+---');
+    print(' ${c(4)} | ${c(5)} | ${c(6)} ');
+    print('---+---+---');
+    print(' ${c(7)} | ${c(8)} | ${c(9)} ');
+    print('');
   }
 
   /// Redemande tant que la saisie n'est pas un chiffre de 1 à 9.
   int demanderPosition(Joueur joueur) {
     while (true) {
-      stdout.write('${joueur.nom} (${joueur.symbole}), case (1-9)');
+      stdout.write('${joueur.nom} (${joueur.symbole}), case (1-9) : ');
       final n = int.tryParse(stdin.readLineSync() ?? '');
       if (n != null && n >= 1 && n <= 9) return n;
       print('Saisie invalide: Entrez un chiffre entre 1 et 9');
