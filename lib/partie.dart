@@ -1,41 +1,58 @@
 import 'joueur.dart';
 import 'plateau.dart';
 
-/// Applique les règles du jeu. Elle ne sait pas si les joueurs
-/// sont humains ou ordinateurs : elle appelle juste choisirPosition().
+/// Applique les règles du jeu, sans gérer l'affichage ni la saisie.
 class Partie {
   final Joueur joueur1;
   final Joueur joueur2;
   final Plateau plateau = Plateau();
+
   late Joueur joueurCourant;
+  late Joueur _joueurQuiCommence;
 
   Partie(this.joueur1, this.joueur2) {
-    joueurCourant = joueur1;
+    _joueurQuiCommence = joueur1;
+    joueurCourant = _joueurQuiCommence;
   }
 
-  /// Le joueur courant choisit une case et on essaie de la jouer.
-  /// Renvoie false si le coup est refusé (case occupée ou invalide).
+  /// Demande au joueur courant de choisir une case et essaie de la jouer.
+  /// Renvoie false si la partie est terminée ou si le coup est refusé.
   bool jouerTour() {
-    throw UnimplementedError(); // TODO
+    if (estTerminee()) return false;
+
+    final position = joueurCourant.choisirPosition(plateau);
+
+    return plateau.placerSymbole(position, joueurCourant.symbole);
   }
 
-  /// Passe la main à l'autre joueur.
+  /// Passe la main à l'autre joueur, si la partie n'est pas terminée.
   void changerJoueur() {
-    throw UnimplementedError(); // TODO
+    if (estTerminee()) return;
+
+    joueurCourant = identical(joueurCourant, joueur1) ? joueur2 : joueur1;
   }
 
-  /// Vrai si quelqu'un a gagné ou si le plateau est plein.
+  /// Vrai si un joueur a gagné ou si le plateau est plein.
   bool estTerminee() {
-    throw UnimplementedError(); // TODO
+    return gagnant() != null || plateau.estPlein();
   }
 
-  /// Le gagnant de la manche, ou null en cas de match nul.
+  /// Renvoie le gagnant de la manche, ou null s'il n'y en a pas.
   Joueur? gagnant() {
-    throw UnimplementedError(); // TODO
+    if (plateau.aGagne(joueur1.symbole)) return joueur1;
+    if (plateau.aGagne(joueur2.symbole)) return joueur2;
+    return null;
   }
 
-  /// Vide le plateau ; le joueur qui n'a pas commencé commence.
+  /// Vide le plateau et fait commencer l'autre joueur à la manche suivante.
+  /// Les scores sont conservés.
   void nouvelleManche() {
-    throw UnimplementedError(); // TODO
+    plateau.vider();
+
+    _joueurQuiCommence = identical(_joueurQuiCommence, joueur1)
+        ? joueur2
+        : joueur1;
+
+    joueurCourant = _joueurQuiCommence;
   }
 }
