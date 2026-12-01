@@ -12,23 +12,23 @@ class Console {
   /// Affiche : 1 = Humain vs Humain, 2 = Humain vs Ordinateur.
   /// Renvoie 1 ou 2 (redemande si la saisie est mauvaise).
   int afficherMenu() {
-    while(true) {
+    while (true) {
       print('1. Player VS Player');
       print('2. Player VS Machine');
       stdout.write('Choix: ');
       final choice = stdin.readLineSync()?.trim();
       if (choice == '1') return 1;
-      if(choice == '2') return 2;
+      if (choice == '2') return 2;
       print('Choix invalide : Tapez 1 ou 2');
     }
   }
 
   /// Demande le nom du joueur n° [numero].
   String demanderNom(int numero) {
-    while(true) {
+    while (true) {
       stdout.write('Nom du joueur $numero: ');
       final nom = stdin.readLineSync()?.trim();
-      if(nom != null && nom.isNotEmpty) return nom;
+      if (nom != null && nom.isNotEmpty) return nom;
       print('Le nom ne peut pas être vide.');
     }
   }
@@ -38,8 +38,9 @@ class Console {
     //Pour une case vide (''), on affiche son numéro; sinon O ou X
     String c(int position) {
       final symbole = plateau.symboleEn(position);
-      return symbole.trim().isEmpty? '$position': symbole;
+      return symbole.trim().isEmpty ? '$position' : symbole;
     }
+
     {
       print('');
       print(' ${c(1)} | ${c(2)} | ${c(3)} ');
@@ -52,11 +53,11 @@ class Console {
 
   /// Redemande tant que la saisie n'est pas un chiffre de 1 à 9.
   int demanderPosition(Joueur joueur) {
-    while(true){
+    while (true) {
       stdout.write('${joueur.nom} (${joueur.symbole}), case (1-9)');
-      final n =int.tryParse(stdin.readLineSync()?? '');
-      if(n != null && n >= 1 && n <= 9) return n;
-      print ('Saisie invalide: Entrez un chiffre entre 1 et 9');
+      final n = int.tryParse(stdin.readLineSync() ?? '');
+      if (n != null && n >= 1 && n <= 9) return n;
+      print('Saisie invalide: Entrez un chiffre entre 1 et 9');
     }
   }
 
